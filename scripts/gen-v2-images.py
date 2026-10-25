@@ -303,6 +303,8 @@ def save_image_entry(entry: dict, dest: Path) -> None:
     `url` (download) and `b64_json` (base64-decode) response shapes."""
     import base64
 
+import utils.transport
+import utils.session
     if entry.get("b64_json"):
         dest.write_bytes(base64.b64decode(entry["b64_json"]))
         return
